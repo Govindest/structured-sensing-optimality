@@ -1,0 +1,70 @@
+# Independent audit: first period-six crossing and high-noise classification
+
+No publication, submission, or contact. Scope: independent scalar unit-process-variance random walks, common measurement variance r>0, one observation per slot, cyclic deterministic words of length 6m and quotas (3m,2m,m), steady slot-average posterior trace. Words may repeat. Let W=AABCAB (rotation of ABAABC), V=ABABAC, F=Cost(V)−Cost(W).
+
+## Complete pre-root cover at period six
+
+[PROVED] For m=1, W uniquely minimizes up to rotation for every 0<r<r*, precisely W and V minimize up to rotation at r*, and V uniquely minimizes immediately to its right through h. The exact bracket is l=46086227517/5000000000 < r* < h=23043113759/2500000000.
+
+Proof and finite rational certificate. For scalar incoming gap g, the update is f_g(p)=r(p+g)/(r+p+g). It maps [0,r] into itself and has derivative in p at most (r/(r+g))²<1, giving one periodic orbit. Across the outgoing gap g the phase p contributes gp+g(g−1)/2. At 0<r≤31/1000, the integer age sums for the ten lexicographically least rotations, in order AAABBC, AAABCB, AAACBB, AABABC, AABACB, AABBAC, AABCAB, AACABB, AACBAB, ABABAC, are respectively 31,28,31,26,25,29,25,29,26,25 (the gap sums give these directly). A positive integer age-sum excess cannot be offset by the posterior part: W adds at most 18r<1 and every competitor adds a nonnegative amount, in period-sum units. For the tied age-sum competitor AABACB, B and C are unchanged, while the A incoming→outgoing pairs are (3,1),(1,2),(2,3) versus (2,1),(1,3),(3,2) for W. Write p=r−r²/(g+r+p_prev). Replacing 1/(g+r+p_prev) by 1/g introduces a nonnegative correction to p bounded by 2r³/g². The two sums of outgoing/incoming ratios are 23/6 and 25/6 respectively, giving the competitor's nominal excess r²/3. W's positive correction is at most 2r³(1/4+3+2/9)=125r³/18, so the excess is strictly positive for r≤31/1000. For the other age-sum tie, V, the nominal excess is 2r²/3: A contributes 3 versus 25/6 to the outgoing/incoming ratio sum, B contributes 5/2 versus 2, and C is unchanged. W’s total correction is bounded by 2r³(125/36+2/3+1/6)=155r³/18, again smaller than the nominal excess. Enumeration is exhaustive: 60 multiset arrangements, with six distinct rotations each since C occurs once, and each listed word is least in its rotation class. This low-noise proof is independent of the supplied all-period defect theorem.
+
+For a rational r use the ordered product of [[r,rg],[1,r+g]], earliest rightmost, with entries A,B,C,D. The periodic phase is the positive root of Cp²+(D−A)p−B; C,B>0 so the polynomial sign on [0,r] exactly determines which side of the root a point is on. Bisect 72 times and propagate the endpoint bounds monotonically to each phase. Outgoing weights are positive, yielding an exact rational enclosure for each cost. Phases increase in r by iterating from zero (each update increases in r and p). They are differentiable by the implicit function theorem, since the cyclic product of p-slopes is <1. With r∈[a,b] and phase p∈[p_-,p_+] (bounded using the two endpoint enclosures), the phase derivative has update s_next=A_g s+B_g, with A_g=(r/(r+p+g))² and B_g=((p+g)/(r+p+g))². Lower and upper coefficients are obtained using (a,p_+) and (b,p_-) for A_g, and (b,p_-) and (a,p_+) for B_g. Compose lower and upper maps separately; the affine coefficients bound the exact composed coefficients by nonnegativity. Their products of slopes are <1. Their fixed points enclose the cyclic initial derivative (offset divided by one minus slope), and propagation and outgoing weighting enclose the cost derivative. Subtraction uses opposite endpoints.
+
+For each competitor U let G=Cost(U)−Cost(W). A closed subinterval [a,b] is accepted iff at least one test succeeds: lower bound on G'≥0 and lower bound on G(a)>0; upper bound on G'≤0 and lower bound on G(b)>0; or lower bound on midpoint G exceeds (b−a)/2 times the largest absolute derivative endpoint. Each test proves strict positivity on the entire closed interval, the third by the mean-value theorem. Every other node is replaced by its two closed midpoint halves. Thus termination with an empty stack proves a cover, not just positivity at sample points. The root node is [31/1000,l] for V and [31/1000,h] for the other eight. On [l,h], the endpoint signs and uniform derivative bound below prove exactly one root and strict change of sign. Since every other word exceeds W through h, no other word can tie or win there.
+
+[EMP] Re-executed the supplied exact-rational certificate verbatim: execute the contents of `context/science-sensing-first-period6-verify-structured-sensing-verify_crossing.py` once in a module named `verify_crossing` registered in `sys.modules`, and again as `__main__`; then execute `context/science-sensing-first-period6-verify-structured-sensing-verify_first_period6.py` as `__main__`. Both terminated without assertion failures. The accepting leaf counts (all generated by midpoint splitting, not chosen samples) were:
+
+```
+AAABBC 9
+AAABCB 11
+AAACBB 9
+AABABC 19
+AABACB 94
+AABBAC 10
+AACABB 10
+AACBAB 20
+ABABAC 184
+```
+
+[EMP] Outward-rounded rational enclosures from the crossing code (integer endpoints times the indicated power of ten): F(l)=[202,203]×10⁻¹⁶; F(h)=[−426,−425]×10⁻¹⁶; F(10)=[−226219985,−226219984]×10⁻¹²; F'([l,h])=[−314276,−314275]×10⁻⁹. Here the equal signs describe the reported enclosures, not exact function values or ranges. The certificate's separate other-class margin bound was enclosed in [5382,5383]×10⁻⁶. The polynomial P0(r)=1−30r−73r²+30r³ has respective values 74073/100000000 and −13191/390625 at 31/1000 and 4/125. The analytical enclosure and cover proof above is what makes these rational tests a positivity certificate.
+
+## Independent high-noise calculation
+
+[PROVED] For each fixed cyclic gap list of mean d, let u_i be the mean-zero primitive with u_i−u_{i−1}=g_i−d, where g_i is incoming to observation i. The scalar slot-average contribution is
+
+    sqrt(dr) − 1/2 + r^(−1/2)[d^(3/2)/8 + 3 mean(u²)/(2 sqrt(d))] + O(r^(−1)).
+
+Put t=r^(−1/2), a=sqrt(d) and x=tp. The scaled map is (x+tg)/(1+tx+t²g), and for the n-step composition G the function (G−x)/t extends analytically at t=0 with value n(d−x²). At a the root is simple and the analytic branch is physical for small positive t, because p∼a/t lies in [0,r]. Write p_i=a/t+q_i+t z_i+t² w_i+O(t³) and Y_i=q_{i−1}+g_i. Expanding (p+g)/(1+t²(p+g)) gives q_i−q_{i−1}=g_i−d; z_i−z_{i−1}=a³−2aY_i; w_i−w_{i−1}=−Y_i²−2a z_{i−1}+3dY_i−d². Summing and using Y_i=q_i+d yields mean Y=d/2, q_i=u_i−d/2 and mean z=(d²/4−mean(u²))/(2a). Write Δ_i=u_{i+1}−u_i and g_{i+1}=d+Δ_i. The scalar cost is mean[g_{i+1}p_i+g_{i+1}(g_{i+1}−1)/2]/d. The identity mean(Δ_i u_i)=−mean(Δ²)/2 cancels the gap-variance age term at order 1; the remaining constant is −1/2. Also mean(Δ_i z_i)=−mean[u_i(z_i−z_{i−1})]=2a mean(u²), which gives the displayed coefficient.
+
+[PROVED] The order-r^(−1/2) schedule-dependent part of the trace is (3/2)S with S=Σ_s mean(u_s²)/sqrt(d_s), d_A=2,d_B=3,d_C=6. For period six the triples of variances, in increasing order of S (ties here are coefficient ties only), are:
+
+| Words | Variances |
+|---|---|
+| ABABAC | (0,1/4,0) |
+| AABACB, AABCAB | (2/9,0,0) |
+| AABABC, AACBAB | (2/9,1/4,0) |
+| AAABCB | (2/3,1/4,0) |
+| AABBAC, AACABB | (2/9,1,0) |
+| AAABBC, AAACBB | (2/3,1,0) |
+
+The possible A gap triples, up to rearrangement, are (2,2,2),(1,2,3),(1,1,4); the respective primitive variances are those of (0,0,0),(0,0,1),(0,1,2). B gaps b,6−b give variance (b−3)²/4. C is constant. Reading the gaps gives the table; non-componentwise adjacent comparisons reduce to 1/(4√3)<2/(9√2) and 4/(9√2)<3/(4√3), each by squaring. In particular F=r^(−1/2)[3/(8√3)−1/(3√2)]+O(r^(−1)); the bracket is strictly negative (3/64<1/18).
+
+## Arbitrarily long words: leading coefficient, not uniform finite noise
+
+[PROVED] At every length 6m, V^m uniquely minimizes S up to rotation. Let x_s(k)=k−d_s N_s(k) for cumulative observation count through k, extended periodically by the quota. At observation times k_i write y_i=x_s(k_i); the centered y_i is u_i. The slot distribution of x_s equals that of y_i+J, where i is uniform among observations and J is independent uniform on {0,…,d_s−1}. Indeed, sums of a function f over the values on [k_i,k_{i+1}) equal H(y_{i+1}+d_s)−H(y_i), where H(z+1)−H(z)=f(z); sum cyclically. Thus Var_slot(x_s)=mean(u_s²)+(d_s²−1)/12.
+
+For any six consecutive states define D_s=Σ_{i<j}(x_s(j)−x_s(i))², 36 times the block variance. The weighted lower bound is 9/√2+33/√3+105/√6. For A, the two parity groups have size three; nine cross pairs contribute at least one each. A nonconstant group gives at least two internal pairs contributing at least four each. If both are constant, their odd separation gives D_A=9 or D_A≥81. Thus D_A=9 or D_A≥17. For B, partition into two triples with one element of every residue mod 3. Their internal squared-distance sums P,Q are each ≥6, and their cross sum is P+Q plus the squared difference of their sums, so D_B≥24. For C, the six values have distinct residues mod 6. After sorting, D_C≥105, attained for consecutive integers. A larger adjacent gap at split l,6−l increases the sum by at least Σ_cross(2(j−i)+1)=7l(6−l)≥35. Since 8/√2 and 35/√6 each exceed the maximum possible B saving 9/√3, only D_A=9 and D_C=105 can tie or improve the claimed bound. Then the five steps alternate A and non-A, and at most one C can occur: two C steps would cause a decrease of at least seven within a discrepancy range of length five. The possible strings are ABABA, ABACA, ACABA, BABAC, BACAB, CABAB, BABAB. B's values start from 0 with step −2 at B and +1 otherwise; these strings give D_B=33 for the first six and 60 for BABAB. The first six are exactly the five-step windows of V; V has D_A=9 and D_C=105 in each. This proves the block claim with its equality conditions.
+
+For each offset partition the state cycle into six-state blocks. The global variance is the average within-block variance plus the variance of block means. Repeated V realizes equality since its blocks are identical at each offset. Equality for another word requires every block at all offsets to attain equality, hence every five-letter window alternates A and non-A and contains at most one C. The successive C gaps are therefore at least five, and even by alternation. Their mean is six, forcing every gap to be six. The non-A/non-C slots are all B, so the word is a rotation of V^m. The fixed-word expansion and finiteness at each length give eventual strict optimality at that length, with a possibly length-dependent threshold.
+
+## RESULTS
+
+[PROVED] The period-six transition is the first one, with exact bracket, strict positivity against all other period-six classes before it, and precisely two rotation classes at the root. The fixed-word high-noise coefficients and the unique leading-order optimum at every length are established. [REFUTED] W^m does not minimize at all noise levels, at any length: V^m beats it at r=10, and on (r*,h], since repeating a word preserves its unique orbit and slot-average cost.
+
+## OBSTRUCTIONS
+
+[COND] The supplied all-period theorem through rho, the root of P0 in (31/1000,4/125), rests on an underlying defect inequality not included in the supplied files. Taking that theorem as given, the infimum noise allowing a strict loss by W at some length lies in [rho,r*]; neither equality with r* nor absence of earlier long-period ties follows from the period-six proof. The supplied defect bound loses its direct sign beyond rho, not necessarily optimality there. [PROVED] The high-noise argument takes r→∞ for each fixed gap list; its remainder and the resulting thresholds are not controlled uniformly in length by this proof. It therefore does not settle finite-noise optimization over arbitrarily long periods, even in the high-noise regime.
+
+## NEXT STEPS
+
+[SPEC] Seek a period-uniform cost-difference lower bound or an exact longer-word witness below r* to resolve the first all-period loss. For uniform high-noise optimality, try controlling the finite-noise difference relative to local block defects rather than bounding the absolute Taylor remainder word by word.
